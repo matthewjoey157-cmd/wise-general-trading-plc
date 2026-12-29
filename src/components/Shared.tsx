@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import { Menu, X, ArrowRight, MapPin, Phone, Mail } from 'lucide-react';
 import { COMPANY, NAV_LINKS, OPERATIONS, BRANCHES, HIGHLIGHT_CARDS, IMG } from '@/data/site';
 
+const HEAD_OFFICE = BRANCHES.find((b) => b.key === 'addis') ?? BRANCHES[0];
+
 export function BrandMark({ dark = false }: { dark?: boolean }) {
   return (
     <Link to="/" className="flex items-center gap-3">
@@ -204,16 +206,16 @@ export function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-300" />
                 <span className="text-sm leading-relaxed text-white/70">
-                  {COMPANY.address}
+                  {HEAD_OFFICE.address}
                 </span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4 flex-shrink-0 text-brand-300" />
-                <span className="text-sm text-white/70">{COMPANY.phoneOffice}</span>
+                <span className="text-sm text-white/70">{HEAD_OFFICE.phone}</span>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-4 w-4 flex-shrink-0 text-brand-300" />
-                <span className="text-sm text-white/70">{COMPANY.emailInfo}</span>
+                <span className="text-sm text-white/70">{HEAD_OFFICE.email}</span>
               </li>
             </ul>
             <Link
