@@ -12,14 +12,16 @@
 
 ## Visual design & UX direction
 
-- Standard corporate multi-page site structure with a navigable header and informational footer.
+- Logistics/freight-themed palette: deep navy blue as primary (header, footer, buttons, headings), cargo orange as accent (eyebrow labels, decorative lines), cool light gray page backgrounds.
+- Standard corporate multi-page site structure with navigable header and informational footer.
+- Colors flow from a single central theme definition, keeping styling consistent site-wide.
 - Footer displays contact details sourced from the Addis Ababa head-office branch data.
 
 ## Decisions, constraints & rationale
 
 - Site was imported via zip and arrived nested two folders deep, causing a blank preview; files were flattened to the project root and leftovers (empty folders, original zip) removed.
 - Footer previously referenced non-existent contact fields in company data; fixed by pointing footer at head-office branch contact info to resolve build type errors.
-- Build verified clean after fixes.
+- User requested a logistics import/export color theme; original green palette replaced with navy + cargo orange across all pages (buttons, hover states, form highlights included). Build verified clean after the change.
 
 ## Open questions & assumptions
 
