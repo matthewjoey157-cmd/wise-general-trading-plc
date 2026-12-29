@@ -1,7 +1,8 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { Menu, X, ArrowRight, MapPin, Phone, Mail } from 'lucide-react';
+import { Menu, X, ArrowRight, ArrowUp, MapPin, Phone, Mail } from 'lucide-react';
 import { COMPANY, NAV_LINKS, OPERATIONS, BRANCHES, HIGHLIGHT_CARDS, IMG } from '@/data/site';
+import Reveal from '@/components/Reveal';
 
 const HEAD_OFFICE = BRANCHES.find((b) => b.key === 'addis') ?? BRANCHES[0];
 
@@ -44,8 +45,8 @@ export default function Navbar() {
   }, [location.pathname]);
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `text-[13px] font-medium transition-colors duration-200 ${
-      isActive ? 'text-white underline decoration-brand-300 underline-offset-8' : 'text-white/85 hover:text-white'
+    `nav-underline text-[13px] font-medium transition-colors duration-300 hover:-translate-y-0.5 ${
+      isActive ? 'nav-underline-active text-white' : 'text-white/85 hover:text-white'
     }`;
 
   return (
@@ -94,10 +95,10 @@ export default function Navbar() {
           )}
           <Link
             to="/quote"
-            className="group inline-flex items-center gap-2 rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-brand-900 transition-all duration-300 hover:bg-brand-100"
+            className="group inline-flex items-center gap-2 rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-brand-900 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-100 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             Request a Quote
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
         </nav>
 
@@ -113,17 +114,20 @@ export default function Navbar() {
       </div>
 
       <div
-        className={`overflow-hidden bg-brand-900/98 backdrop-blur-md transition-[max-height] duration-300 ease-in-out lg:hidden ${
-          open ? 'max-h-[760px] border-t border-white/10' : 'max-h-0'
+        className={`overflow-hidden bg-brand-900/98 backdrop-blur-md transition-all duration-500 ease-out lg:hidden ${
+          open ? 'max-h-[760px] border-t border-white/10 opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
         <nav className="space-y-1 px-4 py-4" aria-label="Mobile navigation">
-          {NAV_LINKS.map((link) => (
+          {NAV_LINKS.map((link, i) => (
             <NavLink
               key={link.href}
               to={link.href}
               end={link.href === '/'}
-              className="block rounded-md px-3 py-3 text-sm font-medium text-white/90 transition-colors hover:bg-white/10 hover:text-white"
+              style={{ transitionDelay: open ? `${i * 40}ms` : '0ms' }}
+              className={`block rounded-md px-3 py-3 text-sm font-medium text-white/90 transition-all duration-300 hover:bg-white/10 hover:pl-4 hover:text-white ${
+                open ? 'translate-x-0 opacity-100' : 'translate-x-4 opacity-0'
+              }`}
             >
               {link.label}
             </NavLink>
@@ -163,8 +167,17 @@ export default function Navbar() {
 }
 
 export function Footer() {
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 600);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
-    <footer className="bg-brand-950 text-white">
+    <footer className="relative bg-brand-950 text-white">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
@@ -186,14 +199,14 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     to={link.href}
-                    className="text-sm text-white/70 transition-colors duration-200 hover:text-white"
+                    className="footer-link text-sm text-white/70 transition-colors duration-200 hover:text-white"
                   >
                     {link.label}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link to="/quote" className="text-sm text-white/70 transition-colors duration-200 hover:text-white">
+                <Link to="/quote" className="footer-link text-sm text-white/70 transition-colors duration-200 hover:text-white">
                   Request a Quote
                 </Link>
               </li>
@@ -220,9 +233,10 @@ export function Footer() {
             </ul>
             <Link
               to="/quote"
-              className="mt-6 inline-flex items-center justify-center rounded-md border border-white/40 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-white transition-all duration-300 hover:bg-white hover:text-brand-900"
+              className="group mt-6 inline-flex items-center justify-center gap-2 rounded-md border border-white/40 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-brand-900 hover:shadow-lg"
             >
               Request a Quote
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
@@ -242,6 +256,17 @@ export function Footer() {
           </div>
         </div>
       </div>
+
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        aria-label="Back to top"
+        className={`fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-brand-800 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-brand-700 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
+          showTop ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
+        }`}
+      >
+        <ArrowUp className="h-5 w-5" />
+      </button>
     </footer>
   );
 }
@@ -259,18 +284,19 @@ export function HighlightGrid() {
             src={op.image}
             alt={`${op.title} — ${op.eyebrow}`}
             loading="lazy"
-            className="h-72 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            className="h-72 w-full object-cover transition-all duration-500 ease-out group-hover:scale-110"
           />
           <div
-            className="pointer-events-none absolute inset-0"
+            className="pointer-events-none absolute inset-0 transition-opacity duration-500"
             style={{ background: 'linear-gradient(rgba(0,0,0,0) 45%, rgba(0,0,0,0.72) 100%)' }}
           />
+          <span className="pointer-events-none absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-sage-400 transition-transform duration-500 ease-out group-hover:scale-x-100" />
           <div className="absolute inset-x-0 bottom-0 p-5">
-            <h3 className="text-base font-semibold leading-snug text-white">{op.title}</h3>
-            <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-white/75">
+            <h3 className="text-base font-semibold leading-snug text-white transition-colors duration-300 group-hover:text-sage-200">{op.title}</h3>
+            <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-white/75 transition-colors duration-300 group-hover:text-white/90">
               {op.eyebrow}
             </p>
-            <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-brand-200 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-brand-200 opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">
               Learn more
               <ArrowRight className="h-3.5 w-3.5" />
             </span>
@@ -295,7 +321,7 @@ export function CtaBanner({
   imageAlt?: string;
 }) {
   return (
-    <section className="relative py-[70px] lg:py-[110px]">
+    <section className="relative overflow-hidden py-[70px] lg:py-[110px]">
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: `url('${image}')` }}
@@ -309,20 +335,22 @@ export function CtaBanner({
       <div className="absolute inset-0 bg-brand-950/60" />
 
       <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-        <p className="eyebrow-light justify-center">{eyebrow}</p>
-        <h2 className="mt-5 text-3xl font-bold leading-[1.2] tracking-tight text-white sm:text-4xl">
-          {heading}
-        </h2>
-        <p className="mx-auto mt-5 max-w-2xl text-base leading-[1.7] text-white/85 sm:text-lg">{body}</p>
-        <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
-          <Link to="/quote" className="btn-primary group">
-            Request a Quote
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-          </Link>
-          <Link to="/contact" className="btn-outline-light">
-            Contact Our Team
-          </Link>
-        </div>
+        <Reveal direction="none">
+          <p className="eyebrow-light justify-center">{eyebrow}</p>
+          <h2 className="mt-5 text-3xl font-bold leading-[1.2] tracking-tight text-white sm:text-4xl">
+            {heading}
+          </h2>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-[1.7] text-white/85 sm:text-lg">{body}</p>
+          <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
+            <Link to="/quote" className="btn-primary group">
+              Request a Quote
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+            <Link to="/contact" className="btn-outline-light">
+              Contact Our Team
+            </Link>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

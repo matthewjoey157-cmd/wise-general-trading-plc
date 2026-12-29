@@ -2,15 +2,17 @@ import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, AlertCircle, Building2 
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { supabase } from '@/lib/supabase';
+import Reveal from '@/components/Reveal';
 import { BRANCHES, INQUIRY_TYPES, mapEmbedSrc, mapLink } from '@/data/site';
 
 export function ContactDetails() {
   return (
     <div className="space-y-6">
-      {BRANCHES.map((branch) => (
-        <div key={branch.key} className="rounded-lg bg-white p-6 shadow-md sm:p-7">
+      {BRANCHES.map((branch, i) => (
+        <Reveal key={branch.key} direction={i === 0 ? 'left' : 'right'} delay={i * 120}>
+        <div className="group rounded-lg bg-white p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-7">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md bg-brand-800">
+            <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md bg-brand-800 transition-all duration-300 group-hover:scale-110 group-hover:bg-sage-500">
               <Building2 className="h-5 w-5 text-white" />
             </span>
             <div>
@@ -29,14 +31,14 @@ export function ContactDetails() {
           </ul>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <a href="/quote" className="btn-outline-dark !px-5 !py-2.5 text-xs">
+            <a href="/quote" className="btn-outline-dark group !px-5 !py-2.5 text-xs">
               Request a Quote
             </a>
             <a
               href={`mailto:${branch.email}`}
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-neutral-300 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-neutral-700 transition-colors hover:bg-neutral-50"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-neutral-300 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-neutral-700 transition-all duration-300 hover:-translate-y-0.5 hover:bg-neutral-50 hover:shadow-sm"
             >
-              <Mail className="h-4 w-4" />
+              <Mail className="h-4 w-4 transition-transform duration-300 hover:rotate-12" />
               Email This Branch
             </a>
           </div>
@@ -58,7 +60,8 @@ export function ContactDetails() {
               View on OpenStreetMap
             </a>
           </div>
-        </div>
+          </div>
+        </Reveal>
       ))}
     </div>
   );
@@ -66,8 +69,8 @@ export function ContactDetails() {
 
 function DetailRow({ icon: Icon, text }: { icon: typeof MapPin; text: string }) {
   return (
-    <li className="flex items-start gap-3">
-      <Icon className="mt-0.5 h-4 w-4 flex-shrink-0 text-sage-500" />
+    <li className="group flex items-start gap-3">
+      <Icon className="mt-0.5 h-4 w-4 flex-shrink-0 text-sage-500 transition-transform duration-300 group-hover:scale-125" />
       <span className="text-sm leading-relaxed text-neutral-700">{text}</span>
     </li>
   );
@@ -135,7 +138,7 @@ export function InquiryForm() {
   };
 
   return (
-    <div className="rounded-lg bg-white p-6 shadow-md sm:p-8">
+    <div className="rounded-lg bg-white p-6 shadow-md transition-shadow duration-300 hover:shadow-lg sm:p-8">
       <h3 className="text-xl font-bold text-brand-900">Send an Inquiry</h3>
       <p className="mt-2 text-sm leading-relaxed text-neutral-600">
         Tell us about your supply or export requirement and our team will get back to you.
@@ -265,7 +268,7 @@ export function StatusMessage({
   const success = tone === 'success';
   return (
     <div
-      className={`mt-5 flex items-start gap-3 rounded-md border p-4 ${
+      className={`animate-fade-up mt-5 flex items-start gap-3 rounded-md border p-4 ${
         success ? 'border-brand-200 bg-brand-50' : 'border-red-200 bg-red-50'
       }`}
     >

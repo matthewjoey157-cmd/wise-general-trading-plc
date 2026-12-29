@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import PageHero, { CtaRow } from '@/components/PageHero';
 import { CtaBanner } from '@/components/Shared';
+import Reveal from '@/components/Reveal';
 import { IMG, COMPANY } from '@/data/site';
 
 const VALUES = [
@@ -71,7 +72,7 @@ export default function About() {
       <section className="bg-white py-[70px] lg:py-[90px]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-5 lg:gap-16">
-            <div className="lg:col-span-3">
+            <Reveal className="lg:col-span-3">
               <p className="eyebrow">Who We Are</p>
               <h2 className="mt-4 text-3xl font-bold leading-[1.2] tracking-tight text-brand-900 sm:text-4xl">
                 An Ethiopian trading company built for dependable supply
@@ -99,28 +100,32 @@ export default function About() {
               </div>
 
               <div className="mt-10 grid gap-8 sm:grid-cols-2">
-                <div className="rounded-lg bg-neutralbg p-6">
-                  <Target className="h-6 w-6 text-brand-800" />
-                  <h3 className="mt-3 text-base font-bold text-brand-900">Our Mission</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-                    To connect Ethiopian industry with global markets through dependable sourcing,
-                    disciplined logistics, and honest commercial relationships &mdash; delivering
-                    materials and commodities at the quality, cost, and time our clients plan around.
-                  </p>
-                </div>
-                <div className="rounded-lg bg-neutralbg p-6">
-                  <Eye className="h-6 w-6 text-brand-800" />
-                  <h3 className="mt-3 text-base font-bold text-brand-900">Our Vision</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-                    To be the trading partner Ethiopian manufacturers and international buyers reach
-                    for first &mdash; known across the region for reliability, quality coordination,
-                    and straight dealing in every transaction.
-                  </p>
-                </div>
+                <Reveal direction="left" delay={100}>
+                  <div className="h-full rounded-lg bg-neutralbg p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <Target className="h-6 w-6 text-brand-800" />
+                    <h3 className="mt-3 text-base font-bold text-brand-900">Our Mission</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+                      To connect Ethiopian industry with global markets through dependable sourcing,
+                      disciplined logistics, and honest commercial relationships &mdash; delivering
+                      materials and commodities at the quality, cost, and time our clients plan around.
+                    </p>
+                  </div>
+                </Reveal>
+                <Reveal direction="right" delay={200}>
+                  <div className="h-full rounded-lg bg-neutralbg p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <Eye className="h-6 w-6 text-brand-800" />
+                    <h3 className="mt-3 text-base font-bold text-brand-900">Our Vision</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+                      To be the trading partner Ethiopian manufacturers and international buyers reach
+                      for first &mdash; known across the region for reliability, quality coordination,
+                      and straight dealing in every transaction.
+                    </p>
+                  </div>
+                </Reveal>
               </div>
-            </div>
+            </Reveal>
 
-            <aside className="lg:col-span-2">
+            <Reveal direction="right" delay={150} className="lg:col-span-2">
               <div className="sticky top-28 space-y-6">
                 <div className="rounded-lg bg-brand-900 p-7 text-white">
                   <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-200">
@@ -163,7 +168,7 @@ export default function About() {
                   </Link>
                 </div>
               </div>
-            </aside>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -178,17 +183,16 @@ export default function About() {
             </h2>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {VALUES.map(({ icon: Icon, title, text }) => (
-              <div
-                key={title}
-                className="rounded-lg bg-white p-7 shadow-sm ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-md"
-              >
-                <span className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-800">
-                  <Icon className="h-5 w-5 text-white" />
-                </span>
-                <h3 className="mt-4 text-base font-bold text-brand-900">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-600">{text}</p>
-              </div>
+            {VALUES.map(({ icon: Icon, title, text }, i) => (
+              <Reveal key={title} delay={i * 90}>
+                <div className="group h-full rounded-lg bg-white p-7 shadow-sm ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-800 transition-all duration-300 group-hover:scale-110 group-hover:bg-sage-500">
+                    <Icon className="h-5 w-5 text-white" />
+                  </span>
+                  <h3 className="mt-4 text-base font-bold text-brand-900 transition-colors duration-300 group-hover:text-sage-600">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-600">{text}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -204,16 +208,18 @@ export default function About() {
             </h2>
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {CAPABILITIES.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="flex gap-5 rounded-lg border border-neutral-200 p-7">
-                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-md bg-brand-50 text-brand-800">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <div>
-                  <h3 className="text-base font-bold text-brand-900">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-neutral-600">{text}</p>
+            {CAPABILITIES.map(({ icon: Icon, title, text }, i) => (
+              <Reveal key={title} delay={i * 100} direction="up">
+                <div className="group flex h-full gap-5 rounded-lg border border-neutral-200 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-lg">
+                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-md bg-brand-50 text-brand-800 transition-transform duration-300 group-hover:scale-110">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h3 className="text-base font-bold text-brand-900">{title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-neutral-600">{text}</p>
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
           <CtaRow quoteLabel="Request a Quote" />
